@@ -12,7 +12,8 @@ export const FOOTER_I18N = {
         { label: 'My Profile', href: '/user/' },
         { label: 'Electerm Online', href: 'https://cloud.electerm.org' },
         { label: 'Electerm Desktop', href: 'https://electerm.org' },
-        { label: 'Demo Site', href: 'https://demo.electerm.org' }
+        { label: 'Demo Site', href: 'https://demo.electerm.org' },
+        { label: 'Electerm Widgets', href: 'https://widgets.electerm.org' }
       ],
       project: [
         { label: 'GitHub', href: 'https://github.com/electerm/electerm' },
@@ -45,7 +46,8 @@ export const FOOTER_I18N = {
         { label: '个人中心', href: '/user/' },
         { label: 'Electerm 在线版', href: 'https://cloud.electerm.org' },
         { label: 'Electerm 桌面版', href: 'https://electerm.org' },
-        { label: '演示站点', href: 'https://demo.electerm.org' }
+        { label: '演示站点', href: 'https://demo.electerm.org' },
+        { label: 'Electerm widget', href: 'https://widgets.electerm.org' }
       ],
       project: [
         { label: 'GitHub', href: 'https://github.com/electerm/electerm' },
