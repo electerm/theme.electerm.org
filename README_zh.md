@@ -31,6 +31,7 @@
 
 ## 相关链接
 
+- [Electerm 文档](https://docs.electerm.org)
 - 🌐 **网站**：<https://theme.electerm.org>
 - 🖥️ **Electerm 桌面版**：<https://electerm.org>
 - ☁️ **Electerm 在线版**：<https://cloud.electerm.org>

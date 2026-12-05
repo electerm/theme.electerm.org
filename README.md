@@ -38,6 +38,7 @@ others.
 
 ## Resources
 
+- [Electerm documentation](https://docs.electerm.org)
 - 🌐 **Website**: <https://theme.electerm.org>
 - 🖥️ **electerm Desktop**: <https://electerm.org>
 - ☁️ **electerm Online**: <https://cloud.electerm.org>
