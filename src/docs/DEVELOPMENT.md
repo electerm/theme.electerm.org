@@ -169,6 +169,7 @@ Meta keys: `total_themes`, `total_users`, `total_likes`, `public_theme_ids`
 | GET | `/api/auth/logout` | - | Logout |
 | GET | `/api/me` | Required | Get current user profile |
 | GET | `/api/themes` | Optional | List public themes (includes owner info) |
+| GET | `/api/themes/hot` | None | Cross-origin feed of up to 20 public themes, most likes first, newest first on ties. Returns `{ themes: [{ id, name, likeCount, themeConfig, uiThemeConfig }] }`. |
 | GET | `/api/themes/:id` | Optional | Get single theme (includes owner info) |
 | POST | `/api/themes` | Required | Create theme |
 | PUT | `/api/themes/:id` | Required | Update theme |

@@ -13,6 +13,7 @@ const AI_FALLBACK_MODEL = 'mistral-small-latest'
 export const themesRouter = new Hono()
 
 const MAX_THEMES_PER_USER = 10
+const POPULAR_ORDER = 'like_count DESC, created_at DESC, id ASC'
 
 /**
  * Parse JSON safely.
@@ -28,15 +29,21 @@ function safeParse (str, fallback) {
 /**
  * Serialize a theme row for API response.
  */
-function serializeTheme (row, currentUserId) {
+function publicPalette (row) {
   return {
     id: row.id,
-    userId: row.user_id,
     name: row.name,
     themeConfig: safeParse(row.theme_config, {}),
     uiThemeConfig: safeParse(row.ui_theme_config, {}),
+    likeCount: row.like_count || 0
+  }
+}
+
+function serializeTheme (row, currentUserId) {
+  return {
+    ...publicPalette(row),
+    userId: row.user_id,
     isPublic: row.is_public === 1,
-    likeCount: row.like_count || 0,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     isOwner: currentUserId && row.user_id === currentUserId
@@ -259,6 +266,18 @@ themesRouter.get('/user/mine', requireAuth, async (c) => {
   return jsonResponse({ themes })
 })
 
+// Anonymous, cross-origin feed for the electerm Online tab.
+themesRouter.get('/hot', async (c) => {
+  const rows = await allRows(
+    c.env.DB,
+    `SELECT id, name, theme_config, ui_theme_config, like_count
+     FROM themes WHERE is_public = 1 ORDER BY ${POPULAR_ORDER} LIMIT 20`
+  )
+  const response = jsonResponse({ themes: rows.map(publicPalette) })
+  response.headers.set('Access-Control-Allow-Origin', '*')
+  return response
+})
+
 // ── Get single theme ──────────────────────────────────────────
 themesRouter.get('/:id', optionalAuth, async (c) => {
   const themeId = c.req.param('id')
@@ -301,7 +320,7 @@ themesRouter.get('/', optionalAuth, async (c) => {
   const offset = parseInt(c.req.query('offset') || '0', 10)
   const sort = c.req.query('sort') || 'newest' // newest | popular
 
-  const orderBy = sort === 'popular' ? 'like_count DESC, created_at DESC' : 'created_at DESC'
+  const orderBy = sort === 'popular' ? POPULAR_ORDER : 'created_at DESC'
 
   const rows = await allRows(
     c.env.DB,
