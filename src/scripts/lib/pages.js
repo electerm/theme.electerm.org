@@ -8,11 +8,13 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { LOCALES, DEFAULT_LOCALE, LOCALE_NAMES, LOCALE_HTML_LANG } from '../../data/i18n.js'
-import { SITE, siteUrl, demoUrl as buildDemoUrl } from '../../data/site.js'
+import { SITE, siteUrl } from '../../data/site.js'
+import { previewIcon } from './preview-icons.js'
+import { defaultPreviewStyle } from '../../js/lib/theme-preview.js'
 import { NAV_LINKS, NAV_I18N } from '../../data/nav.js'
 import { HEADER_I18N } from '../../data/header.js'
 import { FOOTER_I18N } from '../../data/footer.js'
-import { HOME_I18N } from '../../data/home.js'
+import { HOME_I18N, PREVIEW_I18N } from '../../data/home.js'
 import { META_I18N } from '../../data/meta.js'
 import { AUTH_I18N } from '../../data/auth-i18n.js'
 import { LEGAL_I18N } from '../../data/legal-i18n.js'
@@ -52,7 +54,6 @@ export function buildHreflang (route, isProd) {
 
 export function buildContext (route, options) {
   const { isDev, isProd, cssPath, jsPath } = options
-  const demoUrlValue = buildDemoUrl(isDev)
   const locale = DEFAULT_LOCALE
   const header = HEADER_I18N[locale]
   const footer = buildFooterData(locale)
@@ -89,7 +90,9 @@ export function buildContext (route, options) {
   return {
     site: SITE,
     siteUrl: siteUrl(isProd),
-    demoUrl: demoUrlValue,
+    defaultPreviewStyle,
+    previewIcon,
+    preview: PREVIEW_I18N[locale],
     locale,
     htmlLang: LOCALE_HTML_LANG[locale],
     meta,
@@ -202,6 +205,7 @@ function buildI18nData (route) {
       nav: NAV_I18N[loc],
       footer: FOOTER_I18N[loc],
       page: buildPageI18nData(loc, route),
+      preview: PREVIEW_I18N[loc],
       toast: AUTH_I18N[loc].toast
     }
   }

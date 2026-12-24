@@ -1,0 +1,98 @@
+//- Matches Electerm's tabs, left-sidebar-icons, session-control and footer-entry.
+//- Keep the preview static. Only the scoped theme variables change while editing.
+mixin prompt
+  span.preview-host(style="color:var(--term-green)") electerm&#32;
+  span(style="color:var(--term-blue)") ~/projects&#32;
+  span(style="color:var(--term-magenta)") ❯&#32;
+
+#theme-preview.theme-preview(style=defaultPreviewStyle aria-hidden="true")
+  .preview-tabs
+    span.preview-desktop.preview-layout!= previewIcon('layout')
+    .preview-tab.active
+      span.preview-index 1
+      | dev@electerm
+      span.preview-mobile.preview-close!= previewIcon('close')
+    .preview-tab.preview-desktop
+      span.preview-index 2
+      | localhost
+    != previewIcon('plus')
+    span.preview-mobile!= previewIcon('unordered-list')
+  .preview-rail
+    each name in ['electerm', 'plus-circle', 'thunderbolt', 'book', 'picture', 'setting', 'cloud-sync', 'appstore', 'info-circle', 'menu-fold']
+      != previewIcon(name)
+  .preview-tools
+    span.preview-pane.active SSH
+    span.preview-pane SFTP
+    .preview-desktop
+      != previewIcon('paper-clip')
+      include icons/split-view.svg
+      include icons/heartbeat.svg
+      != previewIcon('apartment')
+      != previewIcon('more')
+      != previewIcon('api')
+    .preview-desktop.preview-right
+      each name in ['minus', 'plus', 'fullscreen', 'search']
+        != previewIcon(name)
+    .preview-mobile.preview-right
+      != previewIcon('menu')
+      != previewIcon('more')
+  .preview-terminal
+    div
+      +prompt
+      | ls -F
+    .preview-files
+      span(style="color:var(--term-brightBlue)") src/
+      span(style="color:var(--term-cyan)") docs/
+      span(style="color:var(--term-yellow)") build.sh*
+      span README.md
+    .preview-command
+      +prompt
+      | git status -sb
+    div
+      | ##&#32;
+      span(style="color:var(--term-green)") main
+      | ...
+      span(style="color:var(--term-red)") origin/main
+    div
+      span(style="color:var(--term-yellow)") &#160;M&#32;
+      span.preview-selection src/theme.js
+    div
+      span(style="color:var(--term-brightRed)") ??&#32;
+      | colors.sh
+    .preview-command
+      +prompt
+      | ./colors.sh
+    .preview-palette
+      each bright in [false, true]
+        each color in ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white']
+          - const key = bright ? 'bright' + color[0].toUpperCase() + color.slice(1) : color
+          span(title=key style='background-color:var(--term-' + key + ')')
+    .preview-command
+      +prompt
+      | vim&#32;
+      span.preview-cursor c
+      | olors.sh
+  .preview-monitor
+    span.preview-desktop electerm
+    span CPU 12%
+    svg.preview-history(viewBox="0 0 72 20")
+      polyline(points="0,16 5,15 9,17 13,9 16,15 22,14 25,16 30,11 34,14 40,12 44,5 49,15 53,13 58,16 63,14 68,16 72,17" fill="none" stroke="currentColor" stroke-width="1.5")
+    span.preview-memory
+      != previewIcon('warning')
+      | Mem 7G / 8G
+    span.preview-disk
+      != previewIcon('warning')
+      | /:95%
+    span.preview-desktop ↑ 12 KB/s
+    span.preview-desktop ↓ 80 KB/s
+  .preview-footer
+    span AI
+    != previewIcon('history')
+    span Q
+    != previewIcon('function')
+    span.preview-mobile B
+    span.preview-desktop.preview-input(data-i18n="preview.batchInput")= preview.batchInput
+    span.preview-desktop.preview-right UTF-8
+      != previewIcon('down')
+    span.preview-mobile.preview-right!= previewIcon('translation')
+    != previewIcon('bar-chart')

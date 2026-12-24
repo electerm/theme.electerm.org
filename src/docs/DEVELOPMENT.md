@@ -18,8 +18,8 @@ The app screenshot lives alongside this file at [`screenshot.jpg`](./screenshot.
 
 ## Features
 
-- **Theme Editor** — Visual color picker + text editor with live iframe preview
-- **Live Preview** — Real-time theme preview using the electerm demo site (via postMessage)
+- **Theme Editor** — Visual color picker + text editor with live preview
+- **Live Preview** — The editor and theme detail page share an inline terminal sample styled with CSS variables
 - **GitHub Login** — Dedicated login page with terms agreement; popup-based OAuth flow
 - **Theme Management** — Save, edit, publish/unpublish themes (max 10 per user)
 - **Theme Gallery** — Browse public themes with color preview cards and author info
@@ -74,7 +74,6 @@ npm install
 
    - Express dev server: `http://127.0.0.1:5678`
    - Wrangler API server: `http://127.0.0.1:26789`
-   - Demo site (electerm-web-demo): `http://127.0.0.1:5580`
 
 ### GitHub OAuth Setup
 

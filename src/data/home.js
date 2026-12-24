@@ -30,7 +30,6 @@ export const HOME_I18N = {
       terminalColors: 'Terminal Colors',
       textPlaceholder: 'key=value per line, terminal: prefix for terminal colors',
       livePreview: 'Live Preview',
-      loading: 'Loading...',
       aiGenerated: 'AI theme generated — edit it or save to share'
     },
     ctaTitle: 'Ready to create your theme?',
@@ -69,7 +68,6 @@ export const HOME_I18N = {
       terminalColors: '终端颜色',
       textPlaceholder: '每行 key=value，terminal: 前缀用于终端颜色',
       livePreview: '实时预览',
-      loading: '加载中...',
       aiGenerated: 'AI 主题已生成——可继续编辑或保存后分享'
     },
     ctaTitle: '准备好创建您的主题了吗？',
@@ -77,4 +75,9 @@ export const HOME_I18N = {
     ctaBtn: '打开编辑器',
     ctaOnlineBtn: '浏览主题'
   }
+}
+
+export const PREVIEW_I18N = {
+  en: { batchInput: 'Batch input' },
+  zh: { batchInput: '批量输入' }
 }

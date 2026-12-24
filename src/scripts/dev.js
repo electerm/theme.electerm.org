@@ -165,7 +165,6 @@ app.listen(PORT, () => {
 ║  ESM JS:         ✓ (/js/)                       ║
 ║  Static files:   ✓                              ║
 ║  API proxy:      → 127.0.0.1:${WORKER_PORT}           ║
-║  Demo site:      → http://127.0.0.1:5580         ║
 ╚══════════════════════════════════════════════════╝
   `)
 })

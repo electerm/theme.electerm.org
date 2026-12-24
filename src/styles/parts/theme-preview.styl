@@ -1,0 +1,222 @@
+.preview-label
+  margin-bottom: 10px
+  color: var(--text-muted)
+  font-size: 13px
+  font-weight: 600
+
+// Electerm's tab strip spans the sidebar. The monitor sits above the footer.
+.theme-preview
+  display: grid
+  grid-template-columns: 43px minmax(0, 1fr)
+  grid-template-rows: 36px 32px 1fr 28px 36px
+  container-type: inline-size
+  overflow: hidden
+  border-radius: 8px
+  box-shadow: 0 0 0 1px var(--border), 0 16px 40px -12px rgba(16, 24, 40, .3)
+  font: 12px/1.5715 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
+  font-variant-numeric: tabular-nums
+  color: var(--ui-text)
+  background-color: var(--ui-main)
+
+  svg
+    width: 1em
+    height: 1em
+    fill: currentColor
+    flex: none
+
+  > div, .preview-tab, .preview-desktop, .preview-monitor span
+    display: flex
+    align-items: center
+
+  .preview-mobile
+    display: none
+
+  .preview-right
+    margin-left: auto
+
+  .preview-tabs
+    grid-column: 1 / -1
+    background-color: var(--ui-main-dark)
+    padding-right: 10px
+    > svg
+      font-size: 16px
+      margin: 0 10px
+
+  .preview-layout
+    width: 42px
+    padding-left: 12px
+
+  .preview-tab
+    position: relative
+    justify-content: center
+    color: var(--ui-text-dark)
+    padding: 0 20px 0 14px
+    height: 36px
+    gap: 8px
+    &::after
+      content: ''
+      position: absolute
+      left: 2px
+      top: 2px
+      width: 5px
+      height: 5px
+      border-radius: 50%
+      background-color: var(--ui-success)
+    &.active
+      color: var(--ui-text)
+      background-color: var(--ui-main)
+      font-weight: bold
+      border-radius: 6px 6px 0 0
+      &::before
+        content: ''
+        position: absolute
+        inset: auto -6px 0
+        height: 6px
+        background: radial-gradient(circle at top left, transparent 5.5px, var(--ui-main) 6px) left bottom / 6px 6px no-repeat, radial-gradient(circle at top right, transparent 5.5px, var(--ui-main) 6px) right bottom / 6px 6px no-repeat
+
+  .preview-index
+    border-radius: 10px 2px 2px 10px
+    background-color: var(--ui-primary)
+    color: #fff
+    padding: 0 4px
+    line-height: 20px
+
+  .active .preview-index
+    border-radius: 15px
+
+  .preview-rail
+    grid-row: 2 / -1
+    background-color: var(--ui-main)
+    flex-direction: column
+    color: var(--ui-text-dark)
+    font-size: 20px
+    svg
+      margin: 14px 0
+      &:first-child
+        font-size: 28px
+        color: var(--ui-text-disabled)
+      &:nth-child(2)
+        font-size: 22px
+      &:nth-last-child(-n+2)
+        font-size: 16px
+
+  .preview-tools, .preview-footer, .preview-monitor
+    padding: 0 10px
+    white-space: nowrap
+
+  .preview-tools
+    font-size: 14px
+    div
+      gap: 10px
+
+  .preview-pane
+    margin-right: 20px
+    line-height: 30px
+    &.active
+      color: var(--ui-text-light)
+      border-bottom: 1px solid var(--ui-text-dark)
+
+  .preview-terminal
+    display: block
+    background-color: var(--term-background)
+    color: var(--term-foreground)
+    padding: 10px
+    font: 16px/1.35 'Maple Mono', Menlo, 'Courier New', monospace
+    overflow-wrap: anywhere
+
+  .preview-command
+    margin-top: 1.35em
+
+  .preview-files
+    display: flex
+    flex-wrap: wrap
+    column-gap: 2ch
+
+  .preview-selection
+    background-color: var(--term-selectionBackground)
+
+  .preview-cursor
+    color: var(--term-cursorAccent)
+    background-color: var(--term-cursor)
+
+  .preview-palette
+    display: grid
+    grid-template-columns: repeat(8, 1fr)
+    gap: 4px
+    margin-top: 8px
+    span
+      height: 22px
+      border-radius: 3px
+      box-shadow: inset 0 0 0 1px rgba(128,128,128,.22)
+
+  .preview-monitor
+    gap: 16px
+    overflow: hidden
+    span
+      gap: 4px
+    svg
+      font-size: 10px
+    .preview-history
+      color: var(--ui-primary)
+      width: 72px
+      height: 20px
+    .preview-memory
+      color: var(--ui-warn)
+    .preview-disk
+      color: var(--ui-error)
+
+  .preview-footer
+    gap: 14px
+    font-size: 14px
+    > svg:last-child
+      font-size: 18px
+      color: var(--ui-text-dark)
+    .preview-right
+      gap: 8px
+      font-size: 12px
+    .preview-input
+      color: var(--ui-text-disabled)
+
+  .preview-rail svg:hover, .preview-monitor span:hover
+    background-color: var(--ui-main-light)
+    color: var(--ui-text-light)
+
+  .preview-footer span:first-child
+    color: var(--ui-info)
+
+// Electerm switches to its compact controls at 600px of available width.
+@container (max-width: 600px)
+  .theme-preview
+    .preview-desktop, .preview-monitor .preview-desktop
+      display: none
+    .preview-mobile
+      display: flex
+      align-items: center
+      font-size: 16px
+    .preview-tab.active
+      flex: 1
+      justify-content: flex-start
+      margin-right: 6px
+      padding-right: 8px
+      .preview-close
+        margin-left: auto
+        font-size: 10px
+
+@container (max-width: 430px)
+  .theme-preview
+    .preview-host, .preview-history
+      display: none
+    .preview-terminal
+      font-size: 13px
+    .preview-rail svg
+      margin: 10px 0
+    .preview-monitor, .preview-footer
+      gap: 10px
+
+@container (max-width: 310px)
+  .theme-preview
+    .preview-monitor
+      gap: 6px
+      font-size: 11px
+    .preview-terminal
+      font-size: 12px

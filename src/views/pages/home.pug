@@ -54,8 +54,5 @@ block content
               a(href='https://ai.electerm.org' target='_blank' rel='noopener noreferrer') https://ai.electerm.org
 
       .preview-panel
-        .preview-frame-wrap
-          .phone-frame
-            iframe#demo-frame(src=demoUrl title='electerm demo' allow='clipboard-read; clipboard-write')
-        .preview-footer
-          span#preview-status.preview-status(data-i18n="page.editor.loading")= page.editor.loading
+        .preview-label(data-i18n="page.editor.livePreview")= page.editor.livePreview
+        include ../parts/theme-preview.pug

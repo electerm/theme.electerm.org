@@ -2,7 +2,7 @@
  * Theme detail page — view, like, copy, edit, share a theme.
  */
 import { apiGet, apiPost } from '../lib/api.js'
-import { initIframeControl, applyTheme } from '../lib/iframe-control.js'
+import { applyThemePreview } from '../lib/theme-preview.js'
 import { convertThemeToText } from '../lib/theme.js'
 import { isLoggedIn, loginWithPopup } from '../lib/auth.js'
 import { toast, copyToClipboard, shareTo } from '../lib/ui.js'
@@ -100,14 +100,7 @@ async function loadTheme (themeId) {
     // Config text
     document.getElementById('detail-config-text').textContent = convertThemeToText(currentTheme, true)
 
-    // Init iframe preview
-    const frame = document.getElementById('detail-demo-frame')
-    const demoUrl = document.body.dataset.demoUrl || 'https://demo.electerm.org?showThemeColor=1'
-    frame.src = demoUrl
-
-    initIframeControl(frame, () => {
-      applyTheme(currentTheme.themeConfig, currentTheme.uiThemeConfig)
-    })
+    applyThemePreview(currentTheme)
   } catch (err) {
     document.getElementById('detail-loading').textContent = `${t('page.failed')}: ${err.message}`
   }

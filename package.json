@@ -49,6 +49,8 @@
     ]
   },
   "devDependencies": {
+    "@ant-design/icons-svg": "4.5.0",
+    "@electerm/electerm-resource": "2.2.1",
     "@electerm/electerm-themes": "1.0.1",
     "concurrently": "^10.0.3",
     "esbuild": "^0.24.0",

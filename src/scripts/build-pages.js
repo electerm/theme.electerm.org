@@ -19,10 +19,6 @@ export function buildPages (cssResult, jsResult, isProd = true) {
   for (const route of routes) {
     const jsPath = route.jsPage ? (jsResult[route.jsPage] || null) : null
 
-    // Built pages always use production demo URL.
-    // Dev server (dev.js) renders Pug at runtime with isDev=true,
-    // so it uses http://127.0.0.1:5580 as the demo URL.
-    // Visit http://127.0.0.1:5678 for dev mode (not port 26789).
     const context = buildContext(route, {
       isDev: false,
       isProd,

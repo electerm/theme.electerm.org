@@ -24,11 +24,8 @@ block content
             button#btn-share-twitter.btn.btn-ghost(type='button' title='Share on Twitter') 𝕏
             button#btn-share-facebook.btn.btn-ghost(type='button' title='Share on Facebook') f
       .detail-preview
-        .preview-header
-          span.preview-label(data-i18n="page.themePreview")= page.themePreview
-        .preview-frame-wrap
-          .phone-frame.phone-frame-sm
-            iframe#detail-demo-frame(title='electerm demo' allow='clipboard-read; clipboard-write')
+        .preview-label(data-i18n="page.themePreview")= page.themePreview
+        include ../parts/theme-preview.pug
       .detail-config
         h3(data-i18n="page.themeConfig")= page.themeConfig
         pre#detail-config-text.config-text

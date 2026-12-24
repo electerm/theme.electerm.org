@@ -26,8 +26,8 @@ others.
 
 ## Features
 
-- 🎨 **Visual theme editor** — color picker and text editor with a real-time
-  live preview powered by the electerm demo site
+- 🎨 **Visual theme editor** — color picker and text editor with a live
+  preview of the terminal and app colors
 - ☁️ **Cloud save & share** — sign in with GitHub to save your themes and
   publish them to the public gallery (up to 10 per account)
 - 🖼️ **Theme gallery** — browse community themes with color preview cards and

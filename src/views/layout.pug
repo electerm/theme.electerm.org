@@ -2,7 +2,7 @@ doctype html
 html(lang=htmlLang)
   head
     include parts/head.pug
-  body(data-demo-url=demoUrl data-is-dev=isDev ? 'true' : 'false')
+  body(data-is-dev=isDev ? 'true' : 'false')
     include parts/header.pug
     main#main.main
       block content

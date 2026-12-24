@@ -1,8 +1,8 @@
 /**
- * Home page — theme editor with live iframe preview.
+ * Home page — theme editor with live preview.
  */
 import { defaultTheme, convertThemeToText, convertTheme, getUIColorKeys, getTerminalColorKeys } from '../lib/theme.js'
-import { initIframeControl, applyTheme, isIframeReady } from '../lib/iframe-control.js'
+import { applyThemePreview } from '../lib/theme-preview.js'
 import { loginWithPopup, isLoggedIn } from '../lib/auth.js'
 import { apiPost, apiPut } from '../lib/api.js'
 import { toast, copyToClipboard } from '../lib/ui.js'
@@ -90,22 +90,8 @@ function init () {
       .catch(() => {})
   }
 
-  // Set demo iframe URL (already set via Pug template, but ensure it's correct)
-  const frame = document.getElementById('demo-frame')
-  const demoUrl = document.body.dataset.demoUrl
-  if (demoUrl && frame) {
-    frame.src = demoUrl
-  }
-
-  // Init iframe control
-  initIframeControl(frame, () => {
-    // Apply current theme when iframe is ready
-    applyThemeToIframe()
-  })
-
   // Set theme name input
   const nameInput = document.getElementById('theme-name-input')
-  nameInput.value = currentTheme.name
   nameInput.addEventListener('input', () => {
     currentTheme.name = nameInput.value
   })
@@ -118,13 +104,12 @@ function init () {
   // Text editor
   const textArea = document.getElementById('theme-text')
   highlightEl = document.getElementById('theme-highlight')
-  textArea.value = convertThemeToText(currentTheme)
   textArea.addEventListener('input', () => {
     const converted = convertTheme(textArea.value)
     currentTheme.themeConfig = converted.themeConfig
     currentTheme.uiThemeConfig = converted.uiThemeConfig
     if (converted.name) currentTheme.name = converted.name
-    applyThemeToIframe()
+    applyThemePreview(currentTheme)
     renderColorPickers()
     updateHighlight()
   })
@@ -132,7 +117,6 @@ function init () {
     highlightEl.scrollTop = textArea.scrollTop
     highlightEl.scrollLeft = textArea.scrollLeft
   })
-  updateHighlight()
 
   // Save button
   document.getElementById('btn-save').addEventListener('click', handleSave)
@@ -165,11 +149,7 @@ function init () {
         themeConfig: converted.themeConfig,
         uiThemeConfig: converted.uiThemeConfig
       }
-      nameInput.value = currentTheme.name
-      textArea.value = convertThemeToText(currentTheme)
-      updateHighlight()
-      renderColorPickers()
-      applyThemeToIframe()
+      renderEditor()
       toast(t('toast.themeImported'), 'success')
     }
     reader.readAsText(file)
@@ -183,9 +163,10 @@ function init () {
 }
 
 function renderEditor () {
+  document.getElementById('theme-name-input').value = currentTheme.name
   renderColorPickers()
   document.getElementById('theme-text').value = convertThemeToText(currentTheme)
-  applyThemeToIframe()
+  applyThemePreview(currentTheme)
   updateHighlight()
 
   // Show publish button if editing and theme is already saved
@@ -233,12 +214,13 @@ function renderColorPickers () {
 
 function normalizeColor (value) {
   // Color input only supports hex, convert rgba to hex if possible
-  if (value && value.startsWith('#')) {
+  if (typeof value !== 'string') return '#000000'
+  if (/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value)) {
     return value.length === 4
       ? '#' + value[1] + value[1] + value[2] + value[2] + value[3] + value[3]
-      : value
+      : value.slice(0, 7)
   }
-  if (value && value.startsWith('rgba')) {
+  if (value.startsWith('rgb')) {
     // Extract RGB from rgba
     const match = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(value)
     if (match) {
@@ -266,13 +248,7 @@ function handleColorChange (e) {
   document.getElementById('theme-text').value = convertThemeToText(currentTheme)
   updateHighlight()
 
-  applyThemeToIframe()
-}
-
-function applyThemeToIframe () {
-  if (isIframeReady()) {
-    applyTheme(currentTheme.themeConfig, currentTheme.uiThemeConfig)
-  }
+  applyThemePreview(currentTheme)
 }
 
 // ── AI theme generator ────────────────────────────────────────
@@ -370,7 +346,6 @@ function loadThemeIntoEditor (theme) {
   url.searchParams.delete('edit')
   window.history.replaceState({}, '', url)
 
-  document.getElementById('theme-name-input').value = currentTheme.name
   renderEditor()
   // Show the generated colors in the picker tab
   switchTab('picker')
