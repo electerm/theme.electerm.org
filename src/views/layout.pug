@@ -1,3 +1,4 @@
+include parts/icon.pug
 doctype html
 html(lang=htmlLang)
   head
@@ -6,7 +7,7 @@ html(lang=htmlLang)
     include parts/header.pug
     main#main.main
       block content
-    .toast#toast
+    .toast#toast(role="status")
     include parts/footer.pug
     //- Embed all locale i18n data for client-side language switching
     script(type="application/json" id="page-i18n-data") !{i18nData}

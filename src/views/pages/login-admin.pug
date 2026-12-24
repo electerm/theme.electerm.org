@@ -2,7 +2,8 @@ extends ../layout.pug
 
 block content
   .login-page
-    .login-card
+    .login-card.panel
+      img.login-logo(src="/images/electerm-icon.png" alt="" width="44" height="44")
       h1.login-title(data-i18n="page.title")= page.title
       p.login-subtitle(data-i18n="page.subtitle")= page.subtitle
       button#btn-github-login.btn.btn-github(type='button')

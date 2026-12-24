@@ -92,6 +92,14 @@ export function applyLang (lang) {
     }
   })
 
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const value = resolveKey(localeData, el.dataset.i18nTitle)
+    if (value) {
+      el.title = value
+      el.setAttribute('aria-label', value)
+    }
+  })
+
   document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en')
 
   updateSwitcherDisplay(lang)

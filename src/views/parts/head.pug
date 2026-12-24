@@ -37,19 +37,22 @@ meta(name="twitter:image" content=ogImage)
 if site.twitter
   meta(name="twitter:site" content=site.twitter)
 
-//- Favicons (served from electerm.org)
-link(rel="icon" type="image/x-icon" href="https://electerm.org/favicon.ico")
-link(rel="icon" type="image/png" sizes="32x32" href="https://electerm.org/favicon-32x32.png")
-link(rel="icon" type="image/png" sizes="16x16" href="https://electerm.org/favicon-16x16.png")
+link(rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png")
 link(rel="apple-touch-icon" sizes="180x180" href="https://electerm.org/apple-touch-icon.png")
 link(rel="manifest" href="/site.webmanifest")
 meta(name="msapplication-TileColor" content=site.themeColor)
 meta(name="application-name" content=site.name)
 
-//- Preconnect
-link(rel="preconnect" href="https://fonts.googleapis.com")
-link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
-link(href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet")
+//- Resolve the site appearance before first paint, independently of the edited theme.
+script.
+  (function () {
+    var mode;
+    try { mode = localStorage.getItem('electerm-appearance'); } catch {}
+    if (mode !== 'light' && mode !== 'dark') {
+      mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.appearance = mode;
+  })();
 
 //- Styles
 link(rel="stylesheet" href=cssPath)

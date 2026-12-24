@@ -55,6 +55,7 @@ function updateHighlight () {
 function init () {
   // Initialize header (i18n, mobile menu, user menu)
   initHeader()
+  initPreview()
 
   // Check if editing an existing theme (via URL params)
   const params = new URLSearchParams(window.location.search)
@@ -63,7 +64,7 @@ function init () {
 
   if (importData) {
     try {
-      const data = JSON.parse(decodeURIComponent(importData))
+      const data = JSON.parse(importData.startsWith('%') ? decodeURIComponent(importData) : importData)
       currentTheme = {
         name: data.name || 'My Theme',
         themeConfig: data.themeConfig || {},
@@ -108,9 +109,11 @@ function init () {
     const converted = convertTheme(textArea.value)
     currentTheme.themeConfig = converted.themeConfig
     currentTheme.uiThemeConfig = converted.uiThemeConfig
-    if (converted.name) currentTheme.name = converted.name
+    if (converted.name) {
+      currentTheme.name = converted.name
+      nameInput.value = converted.name
+    }
     applyThemePreview(currentTheme)
-    renderColorPickers()
     updateHighlight()
   })
   textArea.addEventListener('scroll', () => {
@@ -170,85 +173,116 @@ function renderEditor () {
   updateHighlight()
 
   // Show publish button if editing and theme is already saved
-  if (editingThemeId) {
-    document.getElementById('btn-publish').style.display = ''
-  }
+  document.getElementById('btn-publish').style.display = editingThemeId ? '' : 'none'
 }
 
-function renderColorPickers () {
-  const uiContainer = document.getElementById('ui-colors')
-  const termContainer = document.getElementById('terminal-colors')
-
-  const uiKeys = getUIColorKeys()
-  const termKeys = getTerminalColorKeys()
-
-  uiContainer.innerHTML = uiKeys.map((key) => {
-    const value = currentTheme.uiThemeConfig[key] || '#000000'
-    return `
-      <div class="color-item">
-        <div class="color-picker-wrap">
-          <input type="color" class="color-picker-input" data-section="ui" data-key="${key}" value="${normalizeColor(value)}">
-        </div>
-        <span class="color-item-label">${key}</span>
-      </div>
-    `
-  }).join('')
-
-  termContainer.innerHTML = termKeys.map((key) => {
-    const value = currentTheme.themeConfig[key] || '#000000'
-    return `
-      <div class="color-item">
-        <div class="color-picker-wrap">
-          <input type="color" class="color-picker-input" data-section="term" data-key="${key}" value="${normalizeColor(value)}">
-        </div>
-        <span class="color-item-label">${key}</span>
-      </div>
-    `
-  }).join('')
-
-  // Attach listeners
-  document.querySelectorAll('.color-picker-input').forEach((input) => {
-    input.addEventListener('input', handleColorChange)
+function initPreview () {
+  const card = document.querySelector('.preview-card')
+  const dialog = document.getElementById('preview-dialog')
+  const panel = card.parentNode
+  let opener
+  const modes = card.querySelectorAll('[data-mode]')
+  modes.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      card.classList.toggle('mobile-preview', btn.dataset.mode === 'mobile')
+      modes.forEach((item) => item.setAttribute('aria-pressed', String(item === btn)))
+    })
+  })
+  document.querySelectorAll('[data-expand-preview]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      opener = btn
+      dialog.appendChild(card)
+      dialog.showModal()
+    })
+  })
+  document.getElementById('close-preview').addEventListener('click', () => dialog.close())
+  dialog.addEventListener('close', () => {
+    panel.prepend(card)
+    opener.focus({ preventScroll: true })
   })
 }
 
-function normalizeColor (value) {
-  // Color input only supports hex, convert rgba to hex if possible
-  if (typeof value !== 'string') return '#000000'
-  if (/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value)) {
-    return value.length === 4
-      ? '#' + value[1] + value[1] + value[2] + value[2] + value[3] + value[3]
-      : value.slice(0, 7)
-  }
-  if (value.startsWith('rgb')) {
-    // Extract RGB from rgba
-    const match = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(value)
-    if (match) {
-      const r = parseInt(match[1])
-      const g = parseInt(match[2])
-      const b = parseInt(match[3])
-      return '#' + [r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')
-    }
-  }
-  return '#000000'
+function renderColorPickers () {
+  renderColors('ui-colors', getUIColorKeys(), 'uiThemeConfig')
+  renderColors('terminal-colors', getTerminalColorKeys(), 'themeConfig')
 }
 
-function handleColorChange (e) {
-  const section = e.target.dataset.section
-  const key = e.target.dataset.key
-  const value = e.target.value
+function renderColors (id, keys, section) {
+  const colors = currentTheme[section]
+  const list = document.getElementById(id)
+  list.parentNode.querySelector('.group-count').textContent = keys.length
+  list.replaceChildren()
+  for (const key of keys) {
+    const row = document.getElementById('color-field').content.cloneNode(true)
+    const picker = row.querySelector('.color-picker-input')
+    const field = row.querySelector('.color-value')
+    const label = key.replace(/-/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\b\w/g, c => c.toUpperCase())
+    row.querySelector('.color-item-label').textContent = label
+    picker.dataset.key = key
+    picker.dataset.section = section === 'themeConfig' ? 'term' : 'ui'
+    picker.setAttribute('aria-label', label)
+    field.setAttribute('aria-label', key)
 
-  if (section === 'ui') {
-    currentTheme.uiThemeConfig[key] = value
-  } else {
-    currentTheme.themeConfig[key] = value
+    function syncInputs () {
+      const value = typeof colors[key] === 'string' ? colors[key] : '#000000'
+      picker.value = normalizeColor(value)
+      field.value = value.startsWith('#') ? value.toUpperCase() : value
+      field.title = field.value
+      field.removeAttribute('aria-invalid')
+    }
+    function updateColor (value) {
+      colors[key] = value
+      document.getElementById('theme-text').value = convertThemeToText(currentTheme)
+      updateHighlight()
+      applyThemePreview(currentTheme)
+    }
+    syncInputs()
+    picker.addEventListener('input', () => {
+      updateColor(picker.value)
+      syncInputs()
+    })
+    field.addEventListener('focus', () => field.select())
+    field.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') field.blur()
+      if (e.key === 'Escape') {
+        syncInputs()
+        field.blur()
+      }
+    })
+    field.addEventListener('input', () => {
+      const value = field.value.trim()
+      const valid = /^(#|rgba?\()/i.test(value) && CSS.supports('color', value)
+      field.setAttribute('aria-invalid', String(!valid))
+      if (valid) {
+        picker.value = normalizeColor(value)
+        applyThemePreview({ ...currentTheme, [section]: { ...colors, [key]: value } })
+      } else {
+        applyThemePreview(currentTheme)
+      }
+    })
+    field.addEventListener('blur', () => {
+      if (field.getAttribute('aria-invalid') === 'false') {
+        updateColor(field.value.trim())
+      } else {
+        applyThemePreview(currentTheme)
+      }
+      syncInputs()
+    })
+    list.appendChild(row)
   }
+}
 
-  // Update text editor
-  document.getElementById('theme-text').value = convertThemeToText(currentTheme)
-  updateHighlight()
-
-  applyThemePreview(currentTheme)
+// Resolve hex shorthand and RGB(A) syntax for native opaque color inputs.
+// Preserve the original value, including alpha, in the text field.
+const colorContext = document.createElement('canvas').getContext('2d')
+function normalizeColor (value) {
+  colorContext.fillStyle = '#000000'
+  colorContext.fillStyle = value
+  const color = colorContext.fillStyle
+  if (color.startsWith('#')) return color
+  const rgb = /^rgba?\((\d+), (\d+), (\d+)/.exec(color)
+  if (!rgb) return '#000000'
+  return '#' + rgb.slice(1).map(c => Number(c).toString(16).padStart(2, '0')).join('')
 }
 
 // ── AI theme generator ────────────────────────────────────────
@@ -316,13 +350,17 @@ async function handleAiGenerate () {
  * Switch the active editor tab (picker / text / ai).
  */
 function switchTab (name) {
+  const editor = document.querySelector('.editor-panel')
+  if (editor.getBoundingClientRect().top < 0) editor.scrollIntoView()
   activeTab = name
   document.querySelectorAll('.tab-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.tab === name)
+    b.setAttribute('aria-pressed', String(b.dataset.tab === name))
   })
   document.querySelectorAll('.tab-content').forEach((panel) => {
     panel.style.display = panel.id === 'tab-' + name ? '' : 'none'
   })
+  if (activeTab === 'picker') renderColorPickers()
   if (activeTab === 'text') {
     document.getElementById('theme-text').value = convertThemeToText(currentTheme)
     updateHighlight()

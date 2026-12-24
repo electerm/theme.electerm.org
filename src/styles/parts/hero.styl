@@ -1,39 +1,46 @@
-// === Hero ===
-
 .hero
-  text-align: center
-  padding: 80px 0 64px
-  background: linear-gradient(180deg, var(--brand-50) 0%, transparent 100%)
-
-.hero-content
-  max-width: 720px
-  margin: 0 auto
-
-.hero-badge
-  display: inline-block
-  padding: 6px 16px
-  font-size: 0.85rem
-  font-weight: 600
-  color: var(--brand-700)
-  background: var(--brand-100)
-  border-radius: 999px
-  margin-bottom: 24px
+  position: relative
+  isolation: isolate
+  display: flex
+  align-items: center
+  min-height: 196px
+  padding: 36px 0
+  border-bottom: 1px solid var(--border)
+  &::before
+    content: ''
+    position: absolute
+    inset: 0
+    z-index: -1
+    background: var(--landscape) no-repeat
+    background-size: 1800px 200px
+    background-position: calc(50% + min(25vw, 330px) - 140px) bottom
+    image-rendering: pixelated
+    mask-image: linear-gradient(90deg, transparent 8%, #0002 30%, black 62%)
 
 .hero-title
-  font-size: 3rem
-  font-weight: 800
-  letter-spacing: -0.03em
-  line-height: 1.15
-  margin-bottom: 20px
+  font-size: clamp(38px, 3.7vw, 54px)
+  font-weight: 750
+  line-height: 1.1
+  letter-spacing: -.035em
+  &::after
+    content: ''
+    display: inline-block
+    width: .47em
+    height: .10em
+    margin-left: .09em
+    background: var(--brand-600)
+    border-radius: 1px
 
 .hero-subtitle
-  font-size: 1.2rem
-  color: var(--text-muted)
-  line-height: 1.6
-  margin-bottom: 36px
+  margin-top: 14px
+  font-size: 17px
+  color: var(--gray-600)
+  line-height: 1.5
 
-.hero-actions
-  display: flex
-  gap: 16px
-  justify-content: center
-  flex-wrap: wrap
+// Keep the darker foreground trees away from text on the daylight banner.
+[data-appearance=light] .hero::before
+  mask-image: linear-gradient(90deg, transparent 24%, #0001 43%, #000a 58%, black 67%)
+
+@media (max-width: 780px)
+  [data-appearance=light] .hero::before
+    mask-image: linear-gradient(90deg, transparent 29%, #0002 51%, black 74%)

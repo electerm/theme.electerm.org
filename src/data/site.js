@@ -12,8 +12,8 @@ export const SITE = {
   keywords: 'electerm, theme editor, terminal theme, electerm theme, color scheme, terminal color',
   author: 'ZHAO Xudong',
   twitter: '@zxdong262',
-  themeColor: '#1389FD',
-  backgroundColor: '#ffffff',
+  themeColor: '#0d0e14',
+  backgroundColor: '#0d0e14',
   locale: 'en',
   // Google Analytics 4 measurement ID
   gaId: 'G-LCY5SM7M8J',

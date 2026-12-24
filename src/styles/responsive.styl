@@ -1,113 +1,278 @@
-// === Responsive ===
+@media (min-width: 1750px)
+  .hero::before, [data-appearance=light] .hero::before
+    mask-image: linear-gradient(90deg, transparent calc(50% - 540px), #0002 calc(50% - 130px), black calc(50% + 250px), black calc(50% + 630px), transparent calc(50% + 1000px))
+
+@media (max-width: 1100px)
+  .preview-heading
+    padding: 0 14px
+
+  .tab-btn
+    font-size: 13px
+    gap: 6px
+    padding: 0 3px
+
+  .color-list
+    gap: 8px
+
+  .color-item
+    gap: 9px
+
+  .nav-list
+    gap: 20px
+
+  .nav-actions
+    margin-left: 16px
+    gap: 14px
+
+  .hero-subtitle
+    max-width: 46%
+    text-wrap: balance
 
 @media (max-width: 960px)
   .footer-inner
-    grid-template-columns: 1fr 1fr
+    grid-template-columns: repeat(3, 1fr)
+    gap: 24px
 
-  .editor-body
-    flex-direction: column
+  .footer-brand
+    grid-column: 1 / -1
+    max-width: 480px
 
-  .editor-panel
-    width: 100%
-    min-width: 0
-    max-height: 40vh
-    flex: none
+  .header-inner > .appearance-toggle
+    display: grid
+    margin-left: auto
+    margin-right: 12px
 
-  .preview-panel
-    position: static
-    width: 100%
+  .nav-actions .appearance-toggle
+    display: none
 
-@media (max-width: 768px)
   .mobile-menu-toggle
     display: flex
 
   .main-nav
-    position: fixed
-    top: var(--header-height)
-    left: 0
-    right: 0
-    bottom: 0
+    display: none
+    margin: 0
+    position: absolute
+    inset: 100% 0 auto
     flex-direction: column
-    background: #fff
-    padding: 24px
+    background: var(--bg-alt)
+    padding: 16px var(--gutter) 24px
     gap: 16px
-    transform: translateX(100%)
-    transition: transform var(--transition)
-    z-index: 99
+    border-block: 1px solid var(--border)
+    box-shadow: var(--shadow-card)
+    max-height: calc(100dvh - var(--header-height))
     overflow-y: auto
-
     &.open
-      transform: translateX(0)
+      display: flex
 
   .nav-list
     flex-direction: column
+    align-items: stretch
     width: 100%
-    gap: 8px
+    gap: 4px
+    .electermDesktop
+      margin: 0
 
   .nav-link
-    display: block
-    padding: 12px 16px
+    height: 44px
+    padding: 0 12px
+    border-radius: var(--radius)
+    &.active
+      background: var(--brand-50)
+      &::after
+        display: none
 
   .nav-actions
-    flex-direction: column
+    margin: 0
+    padding: 14px 12px 0
+    border-top: 1px solid var(--border)
     width: 100%
-    align-items: stretch
+    align-items: flex-start
+    justify-content: space-between
+    &::before
+      display: none
 
-  .hero-title
-    font-size: 2.2rem
+  .lang-dropdown, .user-menu-dropdown
+    position: static
+    min-width: 120px
+    box-shadow: none
+
+  .editor-body, .theme-detail-content
+    grid-template-columns: minmax(0, 1fr)
+
+  .preview-panel
+    position: static
+
+  .editor-tabs
+    position: sticky
+    top: var(--header-height)
+    z-index: 3
+    background: var(--bg)
+
+  .tab-btn
+    flex: 1
+    font-size: 14px
+
+  #mobile-preview
+    display: grid
+    color: var(--brand-600)
+    background: var(--brand-50)
+    margin-left: 12px
+
+  .color-list
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+
+@media (max-width: 780px)
+  :root
+    --header-height: 60px
+
+  .brand
+    width: 116px
+
+  .hero
+    min-height: 170px
+    padding: 26px 0
+    &::before
+      background-size: 1530px 170px
+      background-position: calc(50% + 28vw - 119px) bottom
+      mask-image: linear-gradient(90deg, transparent 10%, #0002 38%, black 72%)
 
   .hero-subtitle
-    font-size: 1.05rem
+    font-size: 15px
+    margin-top: 10px
+    max-width: 52%
 
-  .footer-inner
-    grid-template-columns: 1fr
-    gap: 32px
+  .editor-page
+    padding-top: 18px
+    padding-bottom: 36px
+
+  .editor-toolbar
+    margin-bottom: 14px
+
+  .theme-name, .toolbar-right
+    width: 100%
+
+  .theme-name-input
+    font-size: 16px
+
+  .toolbar-right
+    gap: 8px
+    .btn
+      flex: auto
+      padding: 9px 10px
+      font-size: 13px
+      gap: 6px
+
+  .color-list
+    grid-template-columns: repeat(2, minmax(0, 1fr))
 
   .user-header
     flex-direction: column
     text-align: center
 
-  .detail-actions
-    flex-direction: column
-    align-items: stretch
-
-  .share-buttons
+  .sort-controls
+    width: 100%
     margin-left: 0
-    justify-content: center
+
+  .sort-btn
+    flex: 1
+
+  .detail-actions .btn
+    flex: auto
 
   .detail-meta
-    flex-direction: column
     gap: 12px
 
-@media (max-width: 480px)
+@media (max-width: 560px)
+  .hero
+    min-height: 160px
+    padding: 22px 0
+    &::before
+      background-size: 1440px 160px
+      background-position: calc(50% + 24vw - 112px) bottom
+      mask-image: linear-gradient(90deg, transparent, #0002 47%, black 73%)
+
   .hero-title
-    font-size: 1.8rem
+    font-size: clamp(27px, 7.6vw, 36px)
+    letter-spacing: -.035em
 
-  .page-title
-    font-size: 1.8rem
+  .hero-subtitle
+    font-size: 14px
+    max-width: 57%
+    text-wrap: balance
 
-  .section-title
-    font-size: 1.5rem
+  .editor-tabs, .preview-heading
+    height: 56px
 
-  .hero-actions
-    flex-direction: column
-    width: 100%
+  .preview-heading
+    padding: 0 12px
 
-  .hero-actions .btn
-    width: 100%
+  .preview-modes
+    display: none
 
-  .editor-toolbar
-    flex-direction: column
-    align-items: stretch
+  .preview-card .theme-preview
+    phone-preview()
 
-  .toolbar-left
-    min-width: 0
+  .tab-btn
+    font-size: 12px
+    flex: auto
+    padding: 0
+    gap: 5px
+    .icon
+      width: 15px
 
-  .toolbar-right
+  #mobile-preview
+    margin-left: 6px
+    flex: none
+
+  .color-item
+    gap: 8px
+
+  .color-picker-input
+    width: 32px
+    height: 34px
+
+  .color-item-label, .color-value
+    font-size: 12px
+
+  .preview-stage
+    padding: 8px
+
+  .footer-inner
+    grid-template-columns: 1fr 1fr
+
+  .toolbar-right .btn
+    padding: 9px 7px
+    .icon
+      width: 16px
+
+  .user-actions
     justify-content: center
+    flex-wrap: wrap
 
-  .themes-grid
-    grid-template-columns: 1fr
+@media (max-width: 410px)
+  .tab-btn .icon
+    display: none
 
-  .themes-list
-    grid-template-columns: 1fr
+@media (max-width: 374px)
+  .toolbar-right .btn
+    font-size: 12px
+    .icon
+      display: none
+
+  .color-picker-input
+    width: 26px
+    height: 30px
+
+  .color-item
+    gap: 6px
+
+  .color-item-label
+    font-size: 11px
+
+@media (prefers-reduced-motion: reduce)
+  *, *::before, *::after
+    transition: none !important
+
+@media (max-width: 320px)
+  .themes-grid, .themes-list
+    grid-template-columns: minmax(0, 1fr)

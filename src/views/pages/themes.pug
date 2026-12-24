@@ -1,15 +1,16 @@
 extends ../layout.pug
 
 block content
-  .themes-page
-    .page-header
-      h1.page-title(data-i18n="page.title")= page.title
-      .page-stats#theme-stats
-      .sort-controls
-        button.sort-btn.active(type='button' data-source='community' data-sort='newest' data-i18n="page.newest")= page.newest
-        button.sort-btn(type='button' data-source='community' data-sort='popular' data-i18n="page.popular")= page.popular
-        button.sort-btn(type='button' data-source='builtin' data-sort='' data-i18n="page.builtin")= page.builtin
-    .themes-grid#themes-grid
+  section.hero
+    .container
+      h1.hero-title(data-i18n="page.title")= page.title
+      .hero-subtitle#theme-stats
+  .container.themes-page
+    .sort-controls
+      each sort in ['newest','popular','builtin']
+        button.sort-btn(type='button' data-source=sort === 'builtin' ? 'builtin' : 'community' data-sort=sort aria-pressed=sort === 'newest' ? 'true' : 'false' data-i18n='page.'+sort)= page[sort]
+    p.gallery-notice#gallery-notice(hidden role="status" data-i18n="page.offline")= page.offline
+    .themes-grid#themes-grid(aria-live="polite")
       .loading(data-i18n="page.loading")= page.loading
     .load-more-wrap#load-more-wrap(style='display:none')
       button#btn-load-more.btn.btn-ghost(type='button' data-i18n="page.loadMore")= page.loadMore

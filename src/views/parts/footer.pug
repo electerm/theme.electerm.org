@@ -3,8 +3,7 @@ include ads
 footer.site-footer
   .container.footer-inner
     .footer-brand
-      a.brand(href=homePath)
-        img.footer-logo(src="https://electerm.org/electerm.png" alt=site.name width="120" height="42")
+      include brand.pug
       p.footer-desc(data-i18n="footer.description")= footer.description
 
     .footer-links-group
@@ -33,7 +32,7 @@ footer.site-footer
 
   .container.footer-bottom
     p
-      | &copy; #{year} #{site.name}.
+      | &copy; #{year} #{site.name}.&#32;
       span(data-i18n="footer.copyright")= footer.copyright
 
 script.

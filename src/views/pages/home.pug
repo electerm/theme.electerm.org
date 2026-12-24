@@ -3,48 +3,58 @@ extends ../layout.pug
 block content
   section.hero
     .container
-      .hero-content
-        h1.hero-title
-          span(data-i18n="page.titlePre")= page.titlePre
-          | &#32;
-          span.gradient-text(data-i18n="page.titleHl")= page.titleHl
-          if page.titlePost
-            | &#32;
-            span(data-i18n="page.titlePost")= page.titlePost
-        p.hero-subtitle(data-i18n="page.subtitle")= page.subtitle
+      h1.hero-title(data-i18n="page.title")= page.title
+      p.hero-subtitle(data-i18n="page.subtitle")= page.subtitle
 
-  .editor-page#editor
+  .container.editor-page#editor
+    .editor-toolbar
+      label.theme-name
+        span.sr-only(data-i18n="page.editor.themeName")= page.editor.themeName
+        input#theme-name-input.theme-name-input(type='text' maxlength='50' data-i18n-placeholder="page.editor.themeName" placeholder=page.editor.themeName value='My Theme')
+        +icon('pencil')
+      .toolbar-right
+        button#btn-import.btn.btn-ghost(type='button')
+          +icon('upload')
+          span(data-i18n="page.editor.import")= page.editor.import
+        input#file-import(type='file' accept='.txt' hidden)
+        button#btn-copy-config.btn.btn-ghost(type='button')
+          +icon('copy')
+          span(data-i18n="page.editor.copyConfig")= page.editor.copyConfig
+        button#btn-publish.btn.btn-secondary(type='button' style='display:none' data-i18n="page.editor.share")= page.editor.share
+        button#btn-save.btn.btn-primary(type='button')
+          +icon('save')
+          span(data-i18n="page.editor.save")= page.editor.save
     .editor-body
       .editor-panel
-        .editor-toolbar
-          .toolbar-left
-            input#theme-name-input.theme-name-input(type='text' data-i18n-placeholder="page.editor.themeName" placeholder=page.editor.themeName value='My Theme')
-          .toolbar-right
-            button#btn-save.btn.btn-primary(type='button' data-i18n="page.editor.save")= page.editor.save
-            button#btn-publish.btn.btn-secondary(type='button' style='display:none' data-i18n="page.editor.share")= page.editor.share
-            button#btn-copy-config.btn.btn-ghost(type='button' data-i18n="page.editor.copyConfig")= page.editor.copyConfig
-            button#btn-import.btn.btn-ghost(type='button' data-i18n="page.editor.import")= page.editor.import
-            input#file-import(type='file' accept='.txt' style='display:none')
         .editor-tabs
-          button.tab-btn.active(type='button' data-tab='picker' data-i18n="page.editor.colorPicker")= page.editor.colorPicker
-          button.tab-btn(type='button' data-tab='text' data-i18n="page.editor.textEditor")= page.editor.textEditor
-          button.tab-btn(type='button' data-tab='ai' data-i18n="page.editor.aiTab")= page.editor.aiTab
+          each tab in [{key:'picker', icon:'palette', label:'colorPicker'}, {key:'text', icon:'code', label:'textEditor'}, {key:'ai', icon:'sparkles', label:'aiTab'}]
+            button.tab-btn(type='button' class=tab.key === 'picker' ? 'active' : '' data-tab=tab.key aria-pressed=tab.key === 'picker' ? 'true' : 'false' aria-controls='tab-' + tab.key)
+              +icon(tab.icon)
+              span(data-i18n='page.editor.' + tab.label)= page.editor[tab.label]
+          button#mobile-preview.icon-btn(type="button" data-expand-preview title=page.editor.livePreview data-i18n-title="page.editor.livePreview")
+            +icon('screen')
+        template#color-field
+          .color-item
+            input.color-picker-input(type='color')
+            .color-info
+              span.color-item-label
+              input.color-value(type='text' spellcheck='false' autocomplete='off')
         .tab-content#tab-picker
-          .color-groups
-            .color-group
-              h4.group-title(data-i18n="page.editor.uiColors")= page.editor.uiColors
-              #ui-colors.color-list
-            .color-group
-              h4.group-title(data-i18n="page.editor.terminalColors")= page.editor.terminalColors
-              #terminal-colors.color-list
+          each group in ['ui', 'terminal']
+            details.color-group(open)
+              summary.group-title
+                span(data-i18n='page.editor.'+group+'Colors')= page.editor[group+'Colors']
+                span.group-count
+                +icon('down')
+              .color-list(id=group+'-colors')
         .tab-content#tab-text(style='display:none')
           .editor-code
             pre.editor-code-highlight#theme-highlight(aria-hidden='true')
-            textarea#theme-text.theme-textarea.editor-code-input(data-i18n-placeholder="page.editor.textPlaceholder" placeholder=page.editor.textPlaceholder)
+            textarea#theme-text.theme-textarea.editor-code-input(spellcheck='false' data-i18n-title='page.editor.textEditor' data-i18n-placeholder="page.editor.textPlaceholder" placeholder=page.editor.textPlaceholder)
         .tab-content#tab-ai(style='display:none')
           .ai-tab
             p.ai-tab-desc(data-i18n="page.editor.aiDesc")= page.editor.aiDesc
-            textarea#ai-description.ai-tab-textarea(data-i18n-placeholder="page.editor.aiPlaceholder" placeholder=page.editor.aiPlaceholder rows='4' maxlength='500')
+            textarea#ai-description.ai-tab-textarea(data-i18n-title='page.editor.aiTab' data-i18n-placeholder="page.editor.aiPlaceholder" placeholder=page.editor.aiPlaceholder rows='4' maxlength='500')
             .ai-tab-actions
               button#btn-ai-generate.btn.btn-primary(type='button' data-i18n="page.editor.aiGenerate")= page.editor.aiGenerate
             p.ai-tab-hint(data-i18n="page.editor.aiHint")= page.editor.aiHint
@@ -54,5 +64,17 @@ block content
               a(href='https://ai.electerm.org' target='_blank' rel='noopener noreferrer') https://ai.electerm.org
 
       .preview-panel
-        .preview-label(data-i18n="page.editor.livePreview")= page.editor.livePreview
-        include ../parts/theme-preview.pug
+        .panel.preview-card
+          .preview-heading
+            h2#preview-title.preview-label(data-i18n="page.editor.livePreview")= page.editor.livePreview
+            .preview-modes
+              each mode in ['desktop', 'mobile']
+                button.icon-btn(type="button" data-mode=mode aria-pressed=mode === 'desktop' ? 'true' : 'false' title=preview[mode] data-i18n-title='preview.'+mode)
+                  +icon((mode === 'desktop' ? 'screen' : 'phone'))
+            button#expand-preview.icon-btn(data-expand-preview type="button" title=preview.expand data-i18n-title="preview.expand")
+              +icon('expand')
+            button#close-preview.icon-btn(type="button" title=preview.close data-i18n-title="preview.close")
+              +icon('close')
+          .preview-stage
+            include ../parts/theme-preview.pug
+        dialog#preview-dialog(aria-labelledby="preview-title")

@@ -5,11 +5,20 @@
   align-items: center
   justify-content: center
   flex: 1
-  padding: 48px 24px
+  padding: 60px var(--gutter)
+  min-height: calc(90vh - var(--header-height))
+  background: linear-gradient(180deg, transparent, var(--bg) 230px), var(--landscape) 58% top / 2070px 230px no-repeat
+  image-rendering: pixelated
+
+.login-logo
+  margin: 0 auto 20px
 
 .login-card
   text-align: center
-  max-width: 400px
+  max-width: 456px
+  padding: clamp(20px, 4vw, 40px)
+  box-shadow: var(--shadow-card)
+  overflow-wrap: anywhere
 
 .login-title
   font-size: 1.5rem
@@ -27,8 +36,9 @@
   align-items: center
   gap: 10px
   background: var(--gray-900)
-  color: #fff
-  padding: 12px 32px
+  color: var(--bg)
+  width: 100%
+  padding: 12px 14px
   border: 0
   border-radius: var(--radius)
   font-size: 1rem
@@ -37,7 +47,7 @@
   transition: background var(--transition)
   &:hover
     background: var(--gray-800)
-    color: #fff
+    color: var(--bg)
 
 .github-icon
   flex-shrink: 0
@@ -49,7 +59,7 @@
   line-height: 1.6
 
 .login-terms-link
-  color: var(--primary, #08c)
+  color: var(--brand-600)
   text-decoration: underline
   text-underline-offset: 2px
   &:hover
@@ -57,6 +67,8 @@
 
 .login-note
   margin-top: 24px
+  border-top: 1px solid var(--border)
+  padding-top: 20px
   font-size: 0.85rem
   color: var(--text-muted)
   p
@@ -64,18 +76,19 @@
 
 // 404 page
 .not-found-page
-  display: flex
-  align-items: center
-  justify-content: center
-  flex: 1
+  display: grid
+  place-items: center
+  padding: 60px var(--gutter)
+  min-height: 70vh
+  background: linear-gradient(0deg, transparent, var(--bg) 220px), var(--landscape) 58% bottom / 1980px 220px no-repeat
+  image-rendering: pixelated
 
 .not-found-content
   text-align: center
 
 .not-found-code
-  font-size: 72px
-  font-weight: 800
-  color: var(--text-muted)
+  font: 700 clamp(64px, 10vw, 112px)/1 var(--mono)
+  color: var(--brand-600)
   margin: 0
 
 .not-found-message

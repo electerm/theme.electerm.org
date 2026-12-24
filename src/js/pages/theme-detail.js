@@ -47,9 +47,10 @@ async function loadTheme (themeId) {
     // Like button
     const likeBtn = document.getElementById('btn-like')
     if (currentTheme.isLiked) {
+      likeBtn.dataset.i18n = 'page.unlike'
       likeBtn.textContent = t('page.unlike')
       likeBtn.classList.add('btn-secondary')
-      likeBtn.classList.remove('btn-primary')
+      likeBtn.classList.remove('btn-ghost')
     }
     likeBtn.addEventListener('click', handleLike)
 
@@ -124,13 +125,14 @@ async function handleLike () {
     document.getElementById('detail-like-count').textContent = data.likeCount
 
     const btn = document.getElementById('btn-like')
+    btn.dataset.i18n = data.isLiked ? 'page.unlike' : 'page.like'
     if (data.isLiked) {
       btn.textContent = t('page.unlike')
       btn.classList.add('btn-secondary')
-      btn.classList.remove('btn-primary')
+      btn.classList.remove('btn-ghost')
     } else {
       btn.textContent = t('page.like')
-      btn.classList.add('btn-primary')
+      btn.classList.add('btn-ghost')
       btn.classList.remove('btn-secondary')
     }
   } catch (err) {

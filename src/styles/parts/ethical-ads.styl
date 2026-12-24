@@ -49,3 +49,10 @@
 // Ad unit visibility — always visible; JS controls type/layout
 .ethical-ad-unit
   display: block
+
+// An empty ad slot must not cover the workspace.
+.ethical-ad-wrapper.ethical-ad-active:has(.ethical-ad-unit:empty)
+  min-height: 0
+  padding: 0
+  border: none
+  background: transparent

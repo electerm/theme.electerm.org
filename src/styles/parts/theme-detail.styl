@@ -1,82 +1,69 @@
-// === Theme detail page ===
-
 .theme-detail-page
-  padding: 48px 24px 48px
-  max-width: 1200px
-  margin: 0 auto
-  width: 100%
+  padding-block: 40px 64px
+
+.theme-detail-content
+  display: grid
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr)
+  gap: 22px
+  align-items: start
 
 .detail-header
-  margin-bottom: 32px
-
+  grid-column: 1 / -1
   h1
-    font-size: 2rem
-    font-weight: 800
-    letter-spacing: -0.02em
-    margin: 0 0 20px
+    font-size: clamp(28px, 4vw, 42px)
+    letter-spacing: -.03em
+    overflow-wrap: anywhere
+    margin-bottom: 14px
+
+.detail-meta, .detail-owner, .detail-stat, .detail-actions, .share-buttons
+  display: flex
+  align-items: center
+  gap: 8px
 
 .detail-meta
-  display: flex
-  align-items: center
-  gap: 24px
   flex-wrap: wrap
-  margin-bottom: 24px
+  gap: 24px
+  margin-bottom: 22px
+  color: var(--text-muted)
+  font-size: 14px
 
 .detail-owner
-  display: flex
-  align-items: center
-  gap: 8px
+  overflow-wrap: anywhere
 
 .owner-avatar
-  width: 32px
-  height: 32px
+  width: 30px
+  height: 30px
   border-radius: 50%
+  &:not([src]), &[src=""]
+    display: none
 
-.detail-stats
-  display: flex
-  gap: 16px
-  font-size: 0.9rem
-  color: var(--text-muted)
-
-.detail-stat
-  display: flex
-  align-items: center
-  gap: 4px
-
-.stat-icon
-  font-size: 1rem
+.stat-icon, .theme-item-likes, .theme-card-likes
+  color: var(--danger)
 
 .detail-actions
-  display: flex
-  gap: 8px
   flex-wrap: wrap
-  align-items: center
 
 .share-buttons
-  display: flex
-  gap: 4px
-  margin-left: 8px
+  margin-left: auto
+
+.detail-preview, .detail-config
+  h2
+    font-size: 16px
+    padding: 16px 20px
+    border-bottom: 1px solid var(--border)
+
+.detail-preview .theme-preview
+  margin: 16px
 
 .config-text
-  background: var(--gray-50)
-  border: 1px solid var(--border)
-  border-radius: var(--radius)
-  padding: 16px
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace
-  font-size: 12px
-  line-height: 1.6
-  overflow-x: auto
+  padding: 16px 20px
+  font: 13px/1.8 var(--mono)
+  color: var(--gray-700)
+  max-height: 550px
+  overflow: auto
   white-space: pre-wrap
-  word-break: break-all
+  overflow-wrap: anywhere
 
-.detail-preview
-  margin-bottom: 24px
-
-  .theme-preview
-    max-width: 760px
-
-.detail-config
-  h3
-    font-size: 1.1rem
-    font-weight: 700
-    margin: 0 0 12px
+@media (max-width: 560px)
+  .detail-preview .theme-preview
+    margin: 8px

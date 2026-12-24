@@ -2,7 +2,8 @@ extends ../layout.pug
 
 block content
   .login-page
-    .login-card
+    .login-card.panel
+      img.login-logo(src="/images/electerm-icon.png" alt="" width="44" height="44")
       h1.login-title(data-i18n="page.title")= page.title
       p.login-subtitle(data-i18n="page.subtitle")= page.subtitle
       button#btn-github-login.btn.btn-github(type='button')
@@ -11,11 +12,11 @@ block content
         span(data-i18n="page.signInWithGitHub")= page.signInWithGitHub
       .login-terms
         span(data-i18n="page.bySigningIn")= page.bySigningIn
-        |
+        | &#32;
         a.login-terms-link(href='/terms-of-use/' data-i18n="page.termsOfUse")= page.termsOfUse
-        |
+        | &#32;
         span(data-i18n="page.and")= page.and
-        |
+        | &#32;
         a.login-terms-link(href='/privacy/' data-i18n="page.privacyPolicy")= page.privacyPolicy
       .login-note
         p(data-i18n="page.noticeTitle")= page.noticeTitle

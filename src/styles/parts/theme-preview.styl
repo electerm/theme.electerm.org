@@ -1,8 +1,7 @@
 .preview-label
-  margin-bottom: 10px
-  color: var(--text-muted)
-  font-size: 13px
+  font-size: 16px
   font-weight: 600
+  letter-spacing: -.015em
 
 // Electerm's tab strip spans the sidebar. The monitor sits above the footer.
 .theme-preview
@@ -120,12 +119,12 @@
     display: block
     background-color: var(--term-background)
     color: var(--term-foreground)
-    padding: 10px
-    font: 16px/1.35 'Maple Mono', Menlo, 'Courier New', monospace
+    padding: 16px
+    font: 15px/1.48 'Maple Mono', Menlo, 'Courier New', monospace
     overflow-wrap: anywhere
 
   .preview-command
-    margin-top: 1.35em
+    margin-top: 1.25em
 
   .preview-files
     display: flex
@@ -145,12 +144,12 @@
     gap: 4px
     margin-top: 8px
     span
-      height: 22px
+      height: 21px
       border-radius: 3px
       box-shadow: inset 0 0 0 1px rgba(128,128,128,.22)
 
   .preview-monitor
-    gap: 16px
+    gap: 12px
     overflow: hidden
     span
       gap: 4px
@@ -184,8 +183,8 @@
   .preview-footer span:first-child
     color: var(--ui-info)
 
-// Electerm switches to its compact controls at 600px of available width.
-@container (max-width: 600px)
+// Keep the tool strip in compact mode until the full row fits.
+@container (max-width: 530px)
   .theme-preview
     .preview-desktop, .preview-monitor .preview-desktop
       display: none

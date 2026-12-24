@@ -3,7 +3,7 @@
  */
 import { apiGet, apiPost } from '../lib/api.js'
 import { convertThemeToText } from '../lib/theme.js'
-import { toast, copyToClipboard, buildPreviewSwatches } from '../lib/ui.js'
+import { toast, copyToClipboard, addCardPreview } from '../lib/ui.js'
 import { logout } from '../lib/auth.js'
 import { initHeader } from '../parts/header.js'
 import { t } from '../parts/i18n-inline.js'
@@ -69,18 +69,14 @@ function buildThemeItem (theme, isOwned) {
   const item = document.createElement('div')
   item.className = 'theme-item'
 
-  const swatches = buildPreviewSwatches(theme.themeConfig, theme.uiThemeConfig)
   const badge = isOwned
     ? (theme.isPublic ? `<span class="badge-public">${t('page.public')}</span>` : `<span class="badge-private">${t('page.private')}</span>`)
     : ''
   const likeCount = theme.likeCount !== undefined ? `<span class="theme-item-likes">❤ ${theme.likeCount}</span>` : ''
 
   item.innerHTML = `
-    <div class="theme-item-preview">
-      <div class="theme-item-colors">${swatches}</div>
-    </div>
     <div class="theme-item-info">
-      <div class="theme-item-name">${escapeHtml(theme.name)}</div>
+      <a class="theme-item-name" href="/theme/${encodeURIComponent(theme.id)}">${escapeHtml(theme.name)}</a>
       <div class="theme-item-meta">
         ${badge}
         ${likeCount}
@@ -93,6 +89,8 @@ function buildThemeItem (theme, isOwned) {
       ${!isOwned ? '<button class="btn btn-ghost btn-sm" data-action="like">❤</button>' : ''}
     </div>
   `
+
+  addCardPreview(item, theme)
 
   // Attach action handlers
   const themeId = theme.id
@@ -126,11 +124,6 @@ function buildThemeItem (theme, isOwned) {
       })
     }
   }
-
-  // Click card to view details
-  item.addEventListener('click', () => {
-    window.location.href = `/theme/${themeId}`
-  })
 
   return item
 }

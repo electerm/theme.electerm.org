@@ -1,21 +1,17 @@
 export const HOME_I18N = {
   en: {
-    badge: '',
-    titlePre: 'electerm theme editor:',
-    titleHl: 'create, preview, share',
-    titlePost: '',
-    subtitle:
-      'Design custom color schemes for your electerm terminal with live preview. Save, share, and explore themes from the community.',
+    title: 'Theme Editor',
+    subtitle: 'Create, preview, and share custom themes for Electerm.',
     getStarted: 'Start Editing',
     tryOnline: 'Browse Themes',
     learnMore: 'About electerm',
     editor: {
       themeName: 'Theme name',
-      save: 'Save',
+      save: 'Save Theme',
       share: 'Share to Board',
       copyConfig: 'Copy Config',
       import: 'Import',
-      aiTab: 'AI',
+      aiTab: 'AI Generate',
       aiDesc: 'Describe the theme you want and the AI will generate a color scheme for you.',
       aiPlaceholder: 'e.g. A warm sunset over the desert, dark background with orange and pink accents',
       aiGenerate: 'Generate',
@@ -38,22 +34,18 @@ export const HOME_I18N = {
     ctaOnlineBtn: 'Browse Themes'
   },
   zh: {
-    badge: '',
-    titlePre: 'electerm 主题编辑器：',
-    titleHl: '创建、预览、分享',
-    titlePost: '',
-    subtitle:
-      '为您的 electerm 终端设计自定义配色方案，实时预览。保存、分享并探索社区主题。',
+    title: '主题编辑器',
+    subtitle: '创建、预览和分享你的 Electerm 专属主题。',
     getStarted: '开始编辑',
     tryOnline: '浏览主题',
     learnMore: '了解 electerm',
     editor: {
       themeName: '主题名称',
-      save: '保存',
+      save: '保存主题',
       share: '分享到广场',
       copyConfig: '复制配置',
       import: '导入',
-      aiTab: 'AI',
+      aiTab: 'AI 生成',
       aiDesc: '描述你想要的主题，AI 将为你生成配色方案。',
       aiPlaceholder: '例如：沙漠上的温暖日落，深色背景配橙色和粉色点缀',
       aiGenerate: '生成',
@@ -78,6 +70,6 @@ export const HOME_I18N = {
 }
 
 export const PREVIEW_I18N = {
-  en: { batchInput: 'Batch input' },
-  zh: { batchInput: '批量输入' }
+  en: { batchInput: 'Batch input', expand: 'Expand preview', close: 'Close preview', desktop: 'Desktop preview', mobile: 'Mobile preview' },
+  zh: { batchInput: '批量输入', expand: '放大预览', close: '关闭预览', desktop: '桌面预览', mobile: '移动预览' }
 }

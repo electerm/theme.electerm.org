@@ -2,28 +2,30 @@
  * Themes page — list all public themes with preview cards.
  */
 import { apiGet } from '../lib/api.js'
-import { buildPreviewSwatches } from '../lib/ui.js'
+import { addCardPreview, toast } from '../lib/ui.js'
 import { initHeader } from '../parts/header.js'
-import { t } from '../parts/i18n-inline.js'
+import { t, onLangChange } from '../parts/i18n-inline.js'
 
 let currentSource = 'community' // community | builtin
 let currentSort = 'newest'
 let offset = 0
 let total = 0
+let requestId = 0
 let builtinThemesCache = null
 const LIMIT = 24
 
 function init () {
   initHeader()
-  loadThemes(true)
+  loadThemes(true, true)
   loadMeta()
 
   // Sort / source buttons
   document.querySelectorAll('.sort-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
+      document.getElementById('gallery-notice').hidden = true
       currentSource = btn.dataset.source || 'community'
       currentSort = btn.dataset.sort || 'newest'
-      document.querySelectorAll('.sort-btn').forEach((b) => b.classList.toggle('active', b === btn))
+      document.querySelectorAll('.sort-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)))
       if (currentSource === 'builtin') {
         loadBuiltinThemes()
       } else {
@@ -44,18 +46,25 @@ async function loadMeta () {
   try {
     const data = await apiGet('/meta/')
     const meta = data.meta || {}
-    const parts = []
-    if (meta.total_themes) parts.push(`${meta.total_themes} ${t('page.themesCount')}`)
-    if (meta.total_users) parts.push(`${meta.total_users} ${t('page.usersCount')}`)
-    if (meta.total_likes) parts.push(`${meta.total_likes} ${t('page.likesCount')}`)
-    document.getElementById('theme-stats').textContent = parts.join(' · ')
+    onLangChange(() => renderMeta(meta))
+    renderMeta(meta)
   } catch {}
 }
 
-async function loadThemes (reset) {
+function renderMeta (meta) {
+  const parts = []
+  if (meta.total_themes) parts.push(`${meta.total_themes} ${t('page.themesCount')}`)
+  if (meta.total_users) parts.push(`${meta.total_users} ${t('page.usersCount')}`)
+  if (meta.total_likes) parts.push(`${meta.total_likes} ${t('page.likesCount')}`)
+  document.getElementById('theme-stats').textContent = parts.join(' · ')
+}
+
+async function loadThemes (reset, initial = false) {
+  const request = ++requestId
   const grid = document.getElementById('themes-grid')
   const loadMoreWrap = document.getElementById('load-more-wrap')
 
+  loadMoreWrap.style.display = 'none'
   if (reset) {
     offset = 0
     grid.innerHTML = `<div class="loading">${t('page.loading')}</div>`
@@ -63,6 +72,7 @@ async function loadThemes (reset) {
 
   try {
     const data = await apiGet(`/themes/?limit=${LIMIT}&offset=${offset}&sort=${currentSort}`)
+    if (request !== requestId) return
     total = data.total
 
     if (reset) {
@@ -70,7 +80,7 @@ async function loadThemes (reset) {
     }
 
     if (data.themes.length === 0 && offset === 0) {
-      grid.innerHTML = `<div class="empty-state">${t('page.noThemes')}</div>`
+      grid.innerHTML = `<div class="empty-state" data-i18n="page.noThemes">${t('page.noThemes')}</div>`
       loadMoreWrap.style.display = 'none'
       return
     }
@@ -87,8 +97,19 @@ async function loadThemes (reset) {
     } else {
       loadMoreWrap.style.display = 'none'
     }
-  } catch (err) {
-    grid.innerHTML = `<div class="empty-state">${t('page.failed')}: ${err.message}</div>`
+  } catch {
+    if (request !== requestId) return
+    if (initial) {
+      document.querySelector('[data-source=builtin]').click()
+      document.getElementById('gallery-notice').hidden = false
+      return
+    }
+    if (!reset) {
+      loadMoreWrap.style.display = ''
+      toast(t('page.failed'), 'error')
+      return
+    }
+    grid.innerHTML = `<div class="empty-state" data-i18n="page.failed">${t('page.failed')}</div>`
   }
 }
 
@@ -98,6 +119,7 @@ async function loadThemes (reset) {
  * (via the ?import= flow) so the user can tweak and save a copy.
  */
 async function loadBuiltinThemes () {
+  const request = ++requestId
   const grid = document.getElementById('themes-grid')
   const loadMoreWrap = document.getElementById('load-more-wrap')
   grid.innerHTML = `<div class="loading">${t('page.loading')}</div>`
@@ -110,12 +132,13 @@ async function loadBuiltinThemes () {
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       builtinThemesCache = await res.json()
     }
+    if (request !== requestId) return
     const themes = [...builtinThemesCache].sort((a, b) =>
       (a.name || '').localeCompare(b.name || '')
     )
 
     if (!themes.length) {
-      grid.innerHTML = `<div class="empty-state">${t('page.noThemes')}</div>`
+      grid.innerHTML = `<div class="empty-state" data-i18n="page.noThemes">${t('page.noThemes')}</div>`
       return
     }
 
@@ -123,29 +146,19 @@ async function loadBuiltinThemes () {
     for (const theme of themes) {
       grid.appendChild(buildBuiltinCard(theme))
     }
-  } catch (err) {
-    grid.innerHTML = `<div class="empty-state">${t('page.failed')}: ${err.message}</div>`
+  } catch {
+    if (request !== requestId) return
+    document.getElementById('gallery-notice').hidden = true
+    grid.innerHTML = `<div class="empty-state" data-i18n="page.failed">${t('page.failed')}</div>`
   }
 }
 
 function buildBuiltinCard (theme) {
-  const card = document.createElement('div')
+  const card = document.createElement('a')
   card.className = 'theme-card theme-card-builtin'
-  card.addEventListener('click', () => {
-    const importData = encodeURIComponent(JSON.stringify({
-      name: theme.name,
-      themeConfig: theme.themeConfig,
-      uiThemeConfig: theme.uiThemeConfig
-    }))
-    window.location.href = `/?import=${importData}`
-  })
-
-  const swatches = buildPreviewSwatches(theme.themeConfig, theme.uiThemeConfig)
+  card.href = `/?import=${encodeURIComponent(JSON.stringify(theme))}`
 
   card.innerHTML = `
-    <div class="theme-card-preview">
-      <div class="theme-card-colors">${swatches}</div>
-    </div>
     <div class="theme-card-info">
       <div class="theme-card-name">${escapeHtml(theme.name)}</div>
       <div class="theme-card-meta">
@@ -154,17 +167,14 @@ function buildBuiltinCard (theme) {
     </div>
   `
 
+  addCardPreview(card, theme)
   return card
 }
 
 function buildThemeCard (theme) {
-  const card = document.createElement('div')
+  const card = document.createElement('a')
   card.className = 'theme-card'
-  card.addEventListener('click', () => {
-    window.location.href = `/theme/${theme.id}`
-  })
-
-  const swatches = buildPreviewSwatches(theme.themeConfig, theme.uiThemeConfig)
+  card.href = `/theme/${encodeURIComponent(theme.id)}`
 
   const owner = theme.owner
   const authorHtml = owner
@@ -175,9 +185,6 @@ function buildThemeCard (theme) {
     : ''
 
   card.innerHTML = `
-    <div class="theme-card-preview">
-      <div class="theme-card-colors">${swatches}</div>
-    </div>
     <div class="theme-card-info">
       <div class="theme-card-name">${escapeHtml(theme.name)}</div>
       <div class="theme-card-meta">
@@ -187,6 +194,7 @@ function buildThemeCard (theme) {
     </div>
   `
 
+  addCardPreview(card, theme)
   return card
 }
 

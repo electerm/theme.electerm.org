@@ -10,25 +10,21 @@ export function initHeader () {
   const nav = document.querySelector('.main-nav')
 
   if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('open')
-      toggle.setAttribute('aria-expanded', String(isOpen))
-      toggle.classList.toggle('active', isOpen)
-    })
+    function setOpen (open) {
+      nav.classList.toggle('open', open)
+      toggle.classList.toggle('active', open)
+      toggle.setAttribute('aria-expanded', String(open))
+    }
 
-    nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('open')
-        toggle.setAttribute('aria-expanded', 'false')
-        toggle.classList.remove('active')
-      })
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')))
+    document.addEventListener('click', (e) => {
+      if (!nav.classList.contains('open') || toggle.contains(e.target)) return
+      if (!nav.contains(e.target) || e.target.closest('a')) setOpen(false)
     })
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && nav.classList.contains('open')) {
-        nav.classList.remove('open')
-        toggle.setAttribute('aria-expanded', 'false')
-        toggle.classList.remove('active')
+        setOpen(false)
+        toggle.focus()
       }
     })
   }
@@ -54,8 +50,38 @@ export function initHeader () {
   // Initialize i18n engine
   initI18n()
 
+  initAppearance()
+
   // Initialize user menu
   initUserMenu()
+}
+
+function initAppearance () {
+  const root = document.documentElement
+  const preference = window.matchMedia('(prefers-color-scheme: dark)')
+  const themeColor = document.querySelector('meta[name="theme-color"]')
+  const buttons = document.querySelectorAll('.appearance-toggle')
+  const key = 'electerm-appearance'
+
+  function apply (mode) {
+    root.dataset.appearance = mode
+    themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim()
+  }
+
+  apply(root.dataset.appearance)
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const mode = root.dataset.appearance === 'dark' ? 'light' : 'dark'
+      apply(mode)
+      try { localStorage.setItem(key, mode) } catch {}
+    })
+  })
+  preference.addEventListener('change', () => {
+    try {
+      if (localStorage.getItem(key)) return
+    } catch {}
+    apply(preference.matches ? 'dark' : 'light')
+  })
 }
 
 function getInitials (name) {

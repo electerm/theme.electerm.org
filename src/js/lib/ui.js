@@ -1,3 +1,5 @@
+import { applyThemePreview } from './theme-preview.js'
+
 /**
  * Shared UI helpers — toast, clipboard, formatting, etc.
  */
@@ -72,25 +74,21 @@ export function shareTo (platform, url, text) {
   window.open(shareUrl, '_blank', 'width=600,height=400')
 }
 
-/**
- * Build a theme preview HTML for cards.
- */
-export function buildPreviewSwatches (themeConfig = {}, uiThemeConfig = {}) {
-  const colors = [
-    uiThemeConfig.main || '#121214',
-    uiThemeConfig.primary || '#08c',
-    uiThemeConfig.success || '#06D6A0',
-    uiThemeConfig.error || '#EF476F',
-    uiThemeConfig.warn || '#FFD166',
-    themeConfig.background || '#20111b',
-    themeConfig.red || '#FF2C6D',
-    themeConfig.green || '#19f9d8',
-    themeConfig.blue || '#45A9F9',
-    themeConfig.yellow || '#FFB86C',
-    themeConfig.magenta || '#FF75B5',
-    themeConfig.cyan || '#B084EB'
-  ]
-  return colors.map((c) => `<div class="theme-color-swatch" style="background:${c}"></div>`).join('')
+// Use the editor's palette resolution for the small gallery previews too.
+export function addCardPreview (card, theme) {
+  const preview = document.createElement('div')
+  preview.className = 'mini-terminal'
+  preview.setAttribute('aria-hidden', 'true')
+  applyThemePreview(theme, preview)
+  preview.innerHTML = `
+    <div><span style="color:var(--term-green)">electerm</span> <span style="color:var(--term-blue)">~/projects</span> <span style="color:var(--term-magenta)">❯</span> ls</div>
+    <div><span style="color:var(--term-cyan)">src/</span> &nbsp;<span style="color:var(--term-yellow)">build.sh</span> &nbsp;README.md</div>
+    <div class="mini-palette">
+      ${['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'].map(key =>
+        `<span style="background-color:var(--term-${key})"></span>`).join('')}
+    </div>
+  `
+  card.prepend(preview)
 }
 
 /**

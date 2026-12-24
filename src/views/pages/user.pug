@@ -1,11 +1,11 @@
 extends ../layout.pug
 
 block content
-  .user-page
+  .container.user-page
     .loading#user-loading(data-i18n="page.loading")= page.loading
     .user-content#user-content(style='display:none')
-      .user-header
-        img#user-avatar.user-avatar
+      .user-header.panel
+        img#user-avatar.user-avatar(alt="")
         .user-info
           h1#user-name
           a#user-github.user-github(href='#' target='_blank' rel='noopener')

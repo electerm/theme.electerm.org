@@ -1,75 +1,82 @@
-// === CSS Variables & Reset ===
-
 :root
-  // Brand colors (electerm blue)
-  --brand-50: #eff8ff
-  --brand-100: #dbeefe
-  --brand-200: #bfe2fe
-  --brand-300: #93d0fd
-  --brand-400: #60b5fa
-  --brand-500: #3b9af6
-  --brand-600: #1389fd
-  --brand-700: #1c6fd6
-  --brand-800: #1e5bae
-  --brand-900: #1d4d8a
-
-  // Neutral colors
-  --gray-50: #f9fafb
-  --gray-100: #f3f4f6
-  --gray-200: #e5e7eb
-  --gray-300: #d1d5db
-  --gray-400: #9ca3af
-  --gray-500: #6b7280
-  --gray-600: #4b5563
-  --gray-700: #374151
-  --gray-800: #1f2937
-  --gray-900: #111827
-
-  // Semantic
-  --bg: #ffffff
-  --bg-alt: var(--gray-50)
+  color-scheme: dark
+  --brand-50: #282337
+  --brand-100: #372b50
+  --brand-300: #745aaa
+  --brand-600: #b59aff
+  --brand-700: #c8b5ff
+  --gray-50: #1c1d26
+  --gray-100: #23242f
+  --gray-200: #2c2d39
+  --gray-300: #484957
+  --gray-400: #9395a8
+  --gray-500: #aaaabd
+  --gray-600: #b9bbca
+  --gray-700: #d2d3df
+  --gray-800: #ebebf4
+  --gray-900: #f8f8fc
+  --bg: #0d0e14
+  --bg-alt: #16171f
+  --header-bg: rgba(14, 15, 21, .97)
+  --footer-bg: #101117
+  --stage: #13141c
+  --on-brand: #15111e
+  --swatch-outline: #ffffff20
+  --danger: #ff93ad
+  --success: #63e4b2
+  --token-name: #87baff
+  --token-eq: #c09bff
+  --token-value: #6de2bf
+  --landscape: url('/images/dusk.png')
   --text: var(--gray-800)
   --text-muted: var(--gray-500)
   --border: var(--gray-200)
   --border-hover: var(--gray-300)
+  --shadow-sm: 0 2px 4px #0002
+  --shadow-soft: 0 8px 20px #0002
+  --shadow-card: 0 12px 36px #0005
+  --container-max: 1344px
+  --gutter: clamp(16px, 4vw, 56px)
+  --header-height: 68px
+  --radius-sm: 7px
+  --radius: 9px
+  --radius-lg: 15px
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace
+  --transition: .16s ease
 
-  // Editor-specific dark colors (for editor panel)
-  --editor-bg: #0e0e10
-  --editor-bg-card: #16161a
-  --editor-bg-input: #1e1e24
-  --editor-border: #2a2a30
-  --editor-text: #ddd
-  --editor-text-light: #fff
-  --editor-text-dim: #888
-  --editor-primary: #08c
-  --editor-primary-hover: #0a9fd8
-  --editor-success: #06D6A0
-  --editor-error: #EF476F
-  --editor-warn: #FFD166
-
-  // Gradients
-  --gradient-brand: linear-gradient(135deg, #1389fd 0%, #3b9af6 100%)
-  --gradient-text: linear-gradient(135deg, #1389fd 0%, #3b9af6 100%)
-
-  // Shadows
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04)
-  --shadow-soft: 0 1px 3px rgba(16, 24, 40, 0.04), 0 10px 28px -10px rgba(16, 24, 40, 0.10)
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 16px 40px -16px rgba(16, 24, 40, 0.14)
-  --shadow-glow: 0 10px 40px -10px rgba(19, 137, 253, 0.5)
-
-  // Layout
-  --container-max: 1100px
-  --container-wide: 1400px
-  --container-narrow: 760px
-  --header-height: 64px
-  --radius-sm: 6px
-  --radius: 10px
-  --radius-lg: 16px
-  --radius-xl: 24px
-
-  // Transitions
-  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1)
-  --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1)
+:root[data-appearance='light']
+  color-scheme: light
+  --brand-50: #eeeafe
+  --brand-100: #e4dcff
+  --brand-300: #ac99f6
+  --brand-600: #6842cd
+  --brand-700: #5431ad
+  --gray-50: #f6f6fc
+  --gray-100: #eeeff7
+  --gray-200: #dedfea
+  --gray-300: #b9bbcd
+  --gray-400: #697087
+  --gray-500: #62677f
+  --gray-600: #565b71
+  --gray-700: #393d53
+  --gray-800: #25273a
+  --gray-900: #17192c
+  --bg: #f8f9fe
+  --bg-alt: #fff
+  --header-bg: rgba(255, 255, 255, .96)
+  --footer-bg: #eff1fa
+  --stage: #f0f2fa
+  --on-brand: #fff
+  --swatch-outline: #15172e29
+  --danger: #b82c58
+  --success: #078364
+  --token-name: #2950a3
+  --token-eq: #8940ab
+  --token-value: #047350
+  --shadow-sm: 0 2px 6px #31385a08
+  --shadow-soft: 0 8px 22px #31385a10
+  --shadow-card: 0 12px 36px #31385a1f
+  --landscape: url('/images/dawn.png')
 
 // Reset
 *
@@ -81,10 +88,10 @@ html
   font-size: 16px
   -webkit-font-smoothing: antialiased
   -moz-osx-font-smoothing: grayscale
-  scroll-behavior: smooth
+  scroll-padding-top: calc(var(--header-height) + 16px)
 
 body
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif
   color: var(--text)
   background: var(--bg)
   line-height: 1.6
@@ -94,6 +101,7 @@ body
 
 main
   flex: 1
+  min-width: 0
 
 a
   color: var(--brand-600)
@@ -130,58 +138,29 @@ h1, h2, h3, h4, h5, h6
   width: 100%
   max-width: var(--container-max)
   margin: 0 auto
-  padding: 0 24px
+  padding: 0 var(--gutter)
 
-.container-wide
-  max-width: var(--container-wide)
+.panel
+  background: var(--bg-alt)
+  border: 1px solid var(--border)
+  border-radius: var(--radius-lg)
+  box-shadow: var(--shadow-sm)
+  min-width: 0
 
-.container-narrow
-  max-width: var(--container-narrow)
+.icon
+  flex: none
 
-// Gradient text
-.gradient-text
-  background: var(--gradient-text)
-  -webkit-background-clip: text
-  background-clip: text
-  -webkit-text-fill-color: transparent
-  color: transparent
+:focus-visible
+  outline: 2px solid var(--brand-600)
+  outline-offset: 3px
 
-// Section spacing
-section
-  padding: 64px 0
-
-// Section header
-.section-header
-  text-align: center
-  margin-bottom: 48px
-
-.section-title
-  font-size: 2rem
-  font-weight: 800
-  letter-spacing: -0.02em
-
-.section-subtitle
-  margin-top: 8px
-  color: var(--text-muted)
-  font-size: 1.1rem
-
-// Page header
-.page-header
-  text-align: center
-  padding: 80px 0 40px
-
-.page-title
-  font-size: 2.5rem
-  font-weight: 800
-  letter-spacing: -0.03em
-
-.page-subtitle
-  margin-top: 12px
-  color: var(--text-muted)
-  font-size: 1.15rem
-  max-width: 600px
-  margin-left: auto
-  margin-right: auto
+.sr-only
+  position: absolute
+  width: 1px
+  height: 1px
+  overflow: hidden
+  clip-path: inset(50%)
+  white-space: nowrap
 
 // Hidden utility
 .hidden
@@ -211,28 +190,15 @@ section
   to
     transform: rotate(360deg)
 
-// Animations
-@keyframes fade-up
-  from
-    opacity: 0
-    transform: translateY(14px)
-  to
-    opacity: 1
-    transform: translateY(0)
-
-@keyframes fade-in
-  from
-    opacity: 0
-  to
-    opacity: 1
-
 // Toast
 .toast
   position: fixed
   bottom: 24px
   left: 50%
   transform: translateX(-50%)
-  background: var(--gray-900)
+  background: #23242f
+  width: max-content
+  max-width: 90vw
   color: #fff
   padding: 12px 24px
   border-radius: var(--radius)
@@ -245,8 +211,8 @@ section
   &.show
     opacity: 1
   &.error
-    border: 2px solid var(--brand-600)
+    border: 1px solid #f16f91
     background: #1a1a2e
   &.success
-    border: 2px solid #06D6A0
+    border: 1px solid #06D6A0
     background: #0d2818
