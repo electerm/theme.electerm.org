@@ -1,3 +1,24 @@
-//- Carbon Ads — container only; footer JS injects the carbon.js script
-//-  and toggles .carbon-ad-active.
 #carbon-responsive.carbon-ad-wrapper
+
+script(type='module').
+  const wrapper = document.querySelector('.carbon-ad-wrapper')
+  const footer = document.querySelector('footer.site-footer')
+  const script = document.createElement('script')
+  script.async = true
+  script.src = '//cdn.carbonads.com/carbon.js?serve=CWBDE2JL&placement=electermorg&format=responsive'
+  script.id = '_carbonads_js'
+  wrapper.classList.add('carbon-ad-active')
+  wrapper.appendChild(script)
+
+  function updateSpacing () {
+    const height = wrapper.offsetHeight
+    const wide = window.innerWidth >= 1420
+    document.body.style.paddingBottom = !wide && height ? height + 'px' : ''
+    if (!footer) return
+    const space = wide && height ? height + 32 : 0
+    footer.style.paddingBottom = space ? space + 'px' : ''
+  }
+
+  if (window.ResizeObserver) new ResizeObserver(updateSpacing).observe(wrapper)
+  window.addEventListener('resize', updateSpacing)
+  updateSpacing()
